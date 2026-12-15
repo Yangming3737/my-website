@@ -3,155 +3,357 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>杨祚政的喜好收藏馆</title>
+    <title>杨祚政的个人空间</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Microsoft YaHei', sans-serif;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            color: #333;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            color: #2c3e50;
             min-height: 100vh;
-            padding: 30px;
+            padding-bottom: 60px;
         }
-        .container { max-width: 900px; margin: 0 auto; }
-        header {
-            text-align: center;
-            padding: 30px 20px;
-            background: rgba(255, 255, 255, 0.8);
-            border-radius: 16px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            margin-bottom: 30px;
-        }
-        header h1 { color: #2c3e50; margin-bottom: 10px; }
-        header p { color: #666; }
-
-        .section-title {
-            font-size: 20px;
-            margin: 25px 0 15px;
-            color: #34495e;
-            border-left: 5px solid #3498db;
-            padding-left: 10px;
-        }
-
-        .card-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-        }
-
-        .card {
-            background: white;
-            border-radius: 14px;
-            padding: 20px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
-        }
-        .card h3 { color: #2980b9; margin-bottom: 8px; }
-        .card .tag {
-            display: inline-block;
-            background: #eaf2f8;
-            color: #2980b9;
-            font-size: 12px;
-            padding: 3px 10px;
-            border-radius: 20px;
-            margin-bottom: 10px;
-        }
-        .card p { font-size: 14px; color: #555; line-height: 1.6; }
-
-        .add-box {
-            background: white;
-            padding: 20px;
-            border-radius: 14px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-            margin-top: 20px;
+        .navbar {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
             display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 100;
         }
-        .add-box input {
-            flex: 1;
-            min-width: 150px;
-            padding: 10px 14px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-size: 14px;
+        .navbar .logo { font-weight: bold; font-size: 20px; color: #6c5ce7; }
+        .container { max-width: 960px; margin: 30px auto; padding: 0 20px; }
+
+        /* 个人资料区 - 支持改头像 */
+        .hero {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 40px 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            position: relative;
         }
-        .add-box button {
-            padding: 10px 20px;
-            background: #3498db;
+        .avatar-wrap {
+            position: relative;
+            width: 100px; height: 100px;
+            margin: 0 auto 15px;
+        }
+        .avatar {
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 36px; color: white; font-weight: bold;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(161, 140, 209, 0.4);
+            background-size: cover; background-position: center;
+        }
+        .avatar-upload-btn {
+            position: absolute;
+            bottom: 0; right: 0;
+            background: #6c5ce7;
             color: white;
-            border: none;
-            border-radius: 8px;
+            border: 2px solid white;
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
             cursor: pointer;
             font-size: 14px;
-            transition: background 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
         }
-        .add-box button:hover { background: #2980b9; }
+        #avatarInput { display: none; }
+        .hero h1 { font-size: 26px; margin-bottom: 8px; color: #2d3436; }
+        .hero p { color: #636e72; font-size: 15px; }
+
+        /* 照片墙 */
+        .photo-wall {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .photo-wall h2 { font-size: 18px; margin-bottom: 15px; color: #2d3436; }
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 12px;
+        }
+        .photo-item {
+            aspect-ratio: 1/1;
+            border-radius: 12px;
+            background: #dfe6e9;
+            overflow: hidden;
+            position: relative;
+        }
+        .photo-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+        .photo-upload-label {
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            background: #f1f4f9;
+            color: #6c5ce7;
+            font-size: 24px;
+            border: 2px dashed #cbd5e1;
+            transition: 0.2s;
+        }
+        .photo-upload-label:hover { background: #e2e8f0; }
+        #photoInput { display: none; }
+
+        /* 喜好卡片 */
+        .filter-bar {
+            display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;
+        }
+        .filter-btn {
+            padding: 8px 18px; border-radius: 20px; border: none;
+            background: rgba(255,255,255,0.7); color: #555; cursor: pointer; font-size: 14px;
+        }
+        .filter-btn.active, .filter-btn:hover { background: #6c5ce7; color: white; }
+        .card-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;
+        }
+        .card {
+            background: white; border-radius: 16px; padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .tag { display: inline-block; background: #eef2ff; color: #6c5ce7; font-size: 12px; padding: 3px 10px; border-radius: 12px; }
+        .card h3 { font-size: 17px; margin: 10px 0 6px; }
+        .card p { font-size: 14px; color: #636e72; line-height: 1.5; }
+
+        /* 评论区 */
+        .comments-box {
+            margin-top: 35px;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+        .comments-box h2 { font-size: 18px; margin-bottom: 15px; }
+        .comment-input-row {
+            display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;
+        }
+        .comment-input-row input {
+            padding: 10px 14px; border: 1px solid #dfe6e9; border-radius: 10px; font-size: 14px; outline: none;
+        }
+        #commentName { flex: 0 0 120px; }
+        #commentText { flex: 1; min-width: 180px; }
+        .comment-input-row button {
+            padding: 10px 20px; background: #6c5ce7; color: white; border: none; border-radius: 10px; cursor: pointer;
+        }
+        .comment-list { display: flex; flex-direction: column; gap: 10px; }
+        .comment-item {
+            background: #f8f9fc; padding: 12px 15px; border-radius: 10px;
+            font-size: 14px; border-left: 4px solid #6c5ce7;
+        }
+        .comment-item .meta { font-size: 12px; color: #888; margin-bottom: 4px; }
+
+        /* 添加喜好表单 */
+        .add-section { margin-top: 30px; background: rgba(255,255,255,0.9); padding: 20px; border-radius: 20px; }
+        .form-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        .form-row input, .form-row select {
+            flex: 1; min-width: 130px; padding: 10px; border: 1px solid #dfe6e9; border-radius: 10px;
+        }
+        .form-row button {
+            padding: 10px 20px; background: #6c5ce7; color: white; border: none; border-radius: 10px; cursor: pointer;
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>✨ 我的喜好收藏馆</h1>
-            <p>记录我喜欢的游戏、音乐、动漫与生活</p>
-        </header>
 
-        <div class="section-title">🎮 游戏 / 动漫 / 音乐</div>
-        <div class="card-grid" id="list">
-            <!-- 初始卡片 -->
-            <div class="card">
-                <span class="tag">游戏</span>
-                <h3>原神 / 王者荣耀</h3>
-                <p>喜欢在闲暇时间和朋友一起开黑，探索有趣的世界。</p>
+    <div class="navbar">
+        <div class="logo">✨ 杨祚政的空间</div>
+    </div>
+
+    <div class="container">
+        <!-- 个人资料与头像上传 -->
+        <div class="hero">
+            <div class="avatar-wrap">
+                <div class="avatar" id="avatarPreview">杨</div>
+                <label class="avatar-upload-btn" for="avatarInput">📷</label>
+                <input type="file" id="avatarInput" accept="image/*">
             </div>
-            <div class="card">
-                <span class="tag">音乐</span>
-                <h3>周杰伦 / 流行音乐</h3>
-                <p>听着喜欢的歌写代码，感觉效率都变高了。</p>
-            </div>
-            <div class="card">
-                <span class="tag">动漫</span>
-                <h3>二次元收藏</h3>
-                <p>喜欢热血和治愈系作品，偶尔也看看新番。</p>
+            <h1>杨祚政的个人喜好馆</h1>
+            <p>欢迎来到我的小天地，这里记录了我喜欢的一切！</p>
+        </div>
+
+        <!-- 照片墙上传 -->
+        <div class="photo-wall">
+            <h2>📸 我的照片墙</h2>
+            <div class="photo-grid" id="photoGrid">
+                <label class="photo-item photo-upload-label" for="photoInput">＋</label>
+                <input type="file" id="photoInput" accept="image/*" multiple>
             </div>
         </div>
 
-        <div class="section-title">➕ 添加新的喜好</div>
-        <div class="add-box">
-            <input type="text" id="tagInput" placeholder="分类（如：电影/运动）">
-            <input type="text" id="titleInput" placeholder="喜欢的事物名称">
-            <input type="text" id="descInput" placeholder="一句简短的理由">
-            <button onclick="addItem()">添加</button>
+        <!-- 喜好分类 -->
+        <div class="filter-bar">
+            <button class="filter-btn active" data-cat="全部">全部</button>
+            <button class="filter-btn" data-cat="游戏">游戏</button>
+            <button class="filter-btn" data-cat="音乐">音乐</button>
+            <button class="filter-btn" data-cat="动漫">动漫</button>
+            <button class="filter-btn" data-cat="生活">生活</button>
+        </div>
+
+        <div class="card-grid" id="list"></div>
+
+        <!-- 添加新喜好 -->
+        <div class="add-section">
+            <h2>➕ 添加新的喜好</h2>
+            <div class="form-row" style="margin-top:12px;">
+                <select id="catInput">
+                    <option value="游戏">游戏</option>
+                    <option value="音乐">音乐</option>
+                    <option value="动漫">动漫</option>
+                    <option value="生活">生活</option>
+                </select>
+                <input type="text" id="titleInput" placeholder="喜欢的事物名称">
+                <input type="text" id="descInput" placeholder="简短的理由">
+                <button onclick="addItem()">添加</button>
+            </div>
+        </div>
+
+        <!-- 评论区 -->
+        <div class="comments-box">
+            <h2>💬 留言评论</h2>
+            <div class="comment-input-row">
+                <input type="text" id="commentName" placeholder="你的昵称">
+                <input type="text" id="commentText" placeholder="说点什么吧...">
+                <button onclick="addComment()">发表评论</button>
+            </div>
+            <div class="comment-list" id="commentList">
+                <!-- 评论列表 -->
+            </div>
         </div>
     </div>
 
     <script>
-        // 这里是一个交互小功能：把你添加的喜好记录在浏览器里
-        function addItem() {
-            const tag = document.getElementById('tagInput').value.trim() || '其他';
-            const title = document.getElementById('titleInput').value.trim();
-            const desc = document.getElementById('descInput').value.trim() || '暂无描述';
+        // ===== 1. 头像上传功能 =====
+        const avatarInput = document.getElementById('avatarInput');
+        const avatarPreview = document.getElementById('avatarPreview');
+        avatarInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                avatarPreview.style.backgroundImage = `url(${event.target.result})`;
+                avatarPreview.textContent = '';
+                localStorage.setItem('myAvatar', event.target.result);
+            };
+            reader.readAsDataURL(file);
+        });
+        // 读取保存的头像
+        const savedAvatar = localStorage.getItem('myAvatar');
+        if (savedAvatar) {
+            avatarPreview.style.backgroundImage = `url(${savedAvatar})`;
+            avatarPreview.textContent = '';
+        }
 
-            if (!title) {
-                alert('请填写喜欢的事物名称哦！');
+        // ===== 2. 照片墙上传功能 =====
+        const photoInput = document.getElementById('photoInput');
+        const photoGrid = document.getElementById('photoGrid');
+        const uploadLabel = document.querySelector('.photo-upload-label');
+        photoInput.addEventListener('change', function(e) {
+            const files = Array.from(e.target.files);
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const div = document.createElement('div');
+                    div.className = 'photo-item';
+                    div.innerHTML = `<img src="${event.target.result}">`;
+                    photoGrid.insertBefore(div, uploadLabel);
+                };
+                reader.readAsDataURL(file);
+            });
+            e.target.value = '';
+        });
+
+        // ===== 3. 喜好卡片功能 =====
+        const defaultItems = [
+            { cat: '游戏', title: '原神 / 王者荣耀', desc: '喜欢和朋友一起开黑，探索有趣的世界。' },
+            { cat: '音乐', title: '周杰伦 / 流行音乐', desc: '听着喜欢的歌写代码，效率倍增。' },
+            { cat: '动漫', title: '热血与治愈番', desc: '二次元的世界总能带来感动。' },
+            { cat: '生活', title: '摄影与漫步', desc: '记录生活中的小确幸。' }
+        ];
+        let items = JSON.parse(localStorage.getItem('myFavItems')) || defaultItems;
+        let currentFilter = '全部';
+
+        function saveItems() { localStorage.setItem('myFavItems', JSON.stringify(items)); }
+
+        function renderItems() {
+            const list = document.getElementById('list');
+            list.innerHTML = '';
+            const filtered = currentFilter === '全部' ? items : items.filter(i => i.cat === currentFilter);
+            if (filtered.length === 0) {
+                list.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#888;">暂无记录，快来添加吧~</p>';
                 return;
             }
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `<span class="tag">${item.cat}</span><h3>${item.title}</h3><p>${item.desc}</p>`;
+                list.appendChild(card);
+            });
+        }
 
-            const list = document.getElementById('list');
-            const card = document.createElement('div');
-            card.className = 'card';
-            card.innerHTML = `<span class="tag">${tag}</span><h3>${title}</h3><p>${desc}</p>`;
-            list.appendChild(card);
-
-            // 清空输入框
-            document.getElementById('tagInput').value = '';
+        function addItem() {
+            const cat = document.getElementById('catInput').value;
+            const title = document.getElementById('titleInput').value.trim();
+            const desc = document.getElementById('descInput').value.trim() || '暂无描述';
+            if (!title) { alert('请填写喜欢的事物名称哦！'); return; }
+            items.unshift({ cat, title, desc });
+            saveItems();
+            renderItems();
             document.getElementById('titleInput').value = '';
             document.getElementById('descInput').value = '';
         }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.cat;
+                renderItems();
+            });
+        });
+
+        // ===== 4. 评论区功能 =====
+        let comments = JSON.parse(localStorage.getItem('myComments')) || [
+            { name: '热心同学', text: '哇，这个页面做得真好看！', time: '刚刚' }
+        ];
+
+        function saveComments() { localStorage.setItem('myComments', JSON.stringify(comments)); }
+
+        function renderComments() {
+            const list = document.getElementById('commentList');
+            list.innerHTML = '';
+            comments.forEach(c => {
+                const div = document.createElement('div');
+                div.className = 'comment-item';
+                div.innerHTML = `<div class="meta">${c.name} · ${c.time}</div><div>${c.text}</div>`;
+                list.appendChild(div);
+            });
+        }
+
+        function addComment() {
+            const name = document.getElementById('commentName').value.trim() || '匿名访客';
+            const text = document.getElementById('commentText').value.trim();
+            if (!text) { alert('请输入评论内容哦！'); return; }
+            const now = new Date();
+            const time = `${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')}`;
+            comments.unshift({ name, text, time });
+            saveComments();
+            renderComments();
+            document.getElementById('commentText').value = '';
+        }
+
+        // 初始化
+        renderItems();
+        renderComments();
     </script>
 </body>
 </html>
